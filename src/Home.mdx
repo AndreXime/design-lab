@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { linkTo } from '@storybook/addon-links'
+import { techniques } from './data/techniques'
+
+<Meta title="Home" name="Home" />
+
+<main>
+  <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">Storybook</p>
+  <h1 className="mt-4 font-display text-4xl tracking-tight text-ink sm:text-5xl">Design Lab</h1>
+  <p className="mt-4 text-lg text-muted leading-relaxed">
+    Índice das técnicas de landing page. Abra uma demo isolada, veja o layout e copie o código na aba
+    Docs.
+  </p>
+
+  <ul className="mt-14 space-y-0">
+    {techniques.map((technique, index) => (
+      <li key={technique.meta.slug} className="border-t border-line py-6">
+        <p className="text-xs text-muted">{String(index + 1).padStart(2, '0')}</p>
+        <button
+          type="button"
+          onClick={linkTo(`Techniques/${technique.meta.title}`, 'Default')}
+          className="mt-2 block text-left font-display text-2xl text-ink hover:text-accent"
+        >
+          {technique.meta.title}
+        </button>
+        <p className="mt-3 text-sm text-muted leading-relaxed">{technique.meta.why}</p>
+      </li>
+    ))}
+  </ul>
+</main>
