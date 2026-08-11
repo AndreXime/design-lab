@@ -5,7 +5,7 @@ import demoSource from './Demo.tsx?raw'
 import { meta as techniqueMeta } from './meta'
 
 const meta = {
-  title: 'Techniques/Gated Content / Interactive Preview Pattern',
+  title: 'Techniques/Gated Content | Interactive Preview Pattern',
   component: Demo,
   tags: ['autodocs'],
   decorators: [techniqueShellDecorator],

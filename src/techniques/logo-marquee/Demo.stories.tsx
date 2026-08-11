@@ -5,7 +5,7 @@ import demoSource from './Demo.tsx?raw'
 import { meta as techniqueMeta } from './meta'
 
 const meta = {
-  title: 'Techniques/Logo Cloud / Marquee de Prova Social',
+  title: 'Techniques/Logo Cloud | Marquee de Prova Social',
   component: Demo,
   tags: ['autodocs'],
   decorators: [techniqueShellDecorator],

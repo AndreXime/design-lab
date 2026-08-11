@@ -5,7 +5,7 @@ import demoSource from './Demo.tsx?raw'
 import { meta as techniqueMeta } from './meta'
 
 const meta = {
-  title: 'Techniques/Bleeding / Full-Bleed Sections',
+  title: 'Techniques/Bleeding | Full-Bleed Sections',
   component: Demo,
   tags: ['autodocs'],
   decorators: [techniqueShellDecorator],

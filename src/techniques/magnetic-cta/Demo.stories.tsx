@@ -5,7 +5,7 @@ import demoSource from './Demo.tsx?raw'
 import { meta as techniqueMeta } from './meta'
 
 const meta = {
-  title: 'Techniques/Magnetic CTA / Cursor Affordance',
+  title: 'Techniques/Magnetic CTA | Cursor Affordance',
   component: Demo,
   tags: ['autodocs'],
   decorators: [techniqueShellDecorator],

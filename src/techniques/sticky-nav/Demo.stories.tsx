@@ -5,7 +5,7 @@ import demoSource from './Demo.tsx?raw'
 import { meta as techniqueMeta } from './meta'
 
 const meta = {
-  title: 'Techniques/Sticky/Floating Navigation & Sticky CTAs',
+  title: 'Techniques/Sticky | Floating Navigation & Sticky CTAs',
   component: Demo,
   tags: ['autodocs'],
   decorators: [techniqueShellDecorator],

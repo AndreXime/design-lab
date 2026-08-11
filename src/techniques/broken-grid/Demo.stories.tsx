@@ -5,7 +5,7 @@ import demoSource from './Demo.tsx?raw'
 import { meta as techniqueMeta } from './meta'
 
 const meta = {
-  title: 'Techniques/Asymmetric / Broken Grid',
+  title: 'Techniques/Asymmetric | Broken Grid',
   component: Demo,
   tags: ['autodocs'],
   decorators: [techniqueShellDecorator],

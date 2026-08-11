@@ -5,7 +5,7 @@ import demoSource from './Demo.tsx?raw'
 import { meta as techniqueMeta } from './meta'
 
 const meta = {
-  title: 'Techniques/Scroll Snap / Seções Full-Viewport',
+  title: 'Techniques/Scroll Snap | Seções Full-Viewport',
   component: Demo,
   tags: ['autodocs'],
   decorators: [techniqueShellDecorator],

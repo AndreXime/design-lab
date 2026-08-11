@@ -5,7 +5,7 @@ import demoSource from './Demo.tsx?raw'
 import { meta as techniqueMeta } from './meta'
 
 const meta = {
-  title: 'Techniques/Risk Reversal / Trust Strip',
+  title: 'Techniques/Risk Reversal | Trust Strip',
   component: Demo,
   tags: ['autodocs'],
   decorators: [techniqueShellDecorator],
