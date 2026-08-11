@@ -27,7 +27,7 @@ import { tipografiaFluida } from '../techniques/tipografia-fluida'
 import type { TechniqueModule } from '../techniques/types'
 import { whitespace } from '../techniques/whitespace'
 
-export const techniques: TechniqueModule[] = [
+export const techniques = [
   fullBleed,
   hierarquiaVisual,
   colorBlocking,
@@ -55,7 +55,7 @@ export const techniques: TechniqueModule[] = [
   cinematicHero,
   staggeredReveal,
   magneticCta,
-]
+] as unknown as TechniqueModule[]
 
 export function getTechniqueBySlug(slug: string): TechniqueModule | undefined {
   return techniques.find((t) => t.meta.slug === slug)

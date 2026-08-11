@@ -1,12 +1,34 @@
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
-const cards = [
-  { title: 'Campanhas', value: '12 ativas' },
-  { title: 'CTR médio', value: '3,8%' },
-  { title: 'Orçamento', value: 'R$ 24k' },
-]
+export interface DemoCard {
+  title: string
+  value: string
+}
 
-export function Demo() {
+export interface DemoProps {
+  brand: string
+  headline: string
+  cards: DemoCard[]
+  ctaLabel: string
+}
+
+export const defaultArgs: DemoProps = {
+  brand: 'Pulseboard',
+  headline: 'Passe o mouse e sinta o feedback',
+  cards: [
+    { title: 'Campanhas', value: '12 ativas' },
+    { title: 'CTR médio', value: '3,8%' },
+    { title: 'Orçamento', value: 'R$ 24k' },
+  ],
+  ctaLabel: 'Criar campanha',
+}
+
+export function Demo({
+  brand = defaultArgs.brand,
+  headline = defaultArgs.headline,
+  cards = defaultArgs.cards,
+  ctaLabel = defaultArgs.ctaLabel,
+}: DemoProps) {
   const reduced = usePrefersReducedMotion()
   const motion = reduced
     ? ''
@@ -15,8 +37,8 @@ export function Demo() {
   return (
     <div className="bg-[#f4f1ec] px-6 py-16 text-[#1b1a17]">
       <div className="mx-auto max-w-4xl">
-        <p className="text-sm text-[#6b655c]">Pulseboard</p>
-        <h2 className="mt-2 font-display text-3xl">Passe o mouse e sinta o feedback</h2>
+        <p className="text-sm text-[#6b655c]">{brand}</p>
+        <h2 className="mt-2 font-display text-3xl">{headline}</h2>
         <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {cards.map((card) => (
             <button
@@ -35,7 +57,7 @@ export function Demo() {
             reduced ? '' : 'transition hover:bg-[#0c574b] active:scale-95'
           }`}
         >
-          Criar campanha
+          {ctaLabel}
         </button>
       </div>
     </div>

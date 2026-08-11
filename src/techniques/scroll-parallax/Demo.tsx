@@ -1,7 +1,35 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
-function Reveal({ children, reduced }: { children: ReactNode; reduced: boolean }) {
+export interface DemoProps {
+  brand: string
+  headline: string
+  description: string
+  steps: string[]
+  stepBody: string
+  parallaxFactor: number
+  revealThreshold: number
+}
+
+export const defaultArgs: DemoProps = {
+  brand: 'Estúdio Norte',
+  headline: 'Narrativa no scroll',
+  description: 'Role para ver camadas e revelações. Com reduced motion, tudo aparece estático.',
+  steps: ['Briefing', 'Direção de arte', 'Entrega'],
+  stepBody: 'Cada bloco entra com fade e leve deslocamento conforme entra na viewport.',
+  parallaxFactor: 0.15,
+  revealThreshold: 0.25,
+}
+
+function Reveal({
+  children,
+  reduced,
+  threshold,
+}: {
+  children: ReactNode
+  reduced: boolean
+  threshold: number
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(reduced)
 
@@ -16,11 +44,11 @@ function Reveal({ children, reduced }: { children: ReactNode; reduced: boolean }
           observer.disconnect()
         }
       },
-      { threshold: 0.25 },
+      { threshold },
     )
     observer.observe(node)
     return () => observer.disconnect()
-  }, [reduced])
+  }, [reduced, threshold])
 
   return (
     <div
@@ -34,7 +62,15 @@ function Reveal({ children, reduced }: { children: ReactNode; reduced: boolean }
   )
 }
 
-export function Demo() {
+export function Demo({
+  brand = defaultArgs.brand,
+  headline = defaultArgs.headline,
+  description = defaultArgs.description,
+  steps = defaultArgs.steps,
+  stepBody = defaultArgs.stepBody,
+  parallaxFactor = defaultArgs.parallaxFactor,
+  revealThreshold = defaultArgs.revealThreshold,
+}: DemoProps) {
   const reduced = usePrefersReducedMotion()
   const layerRef = useRef<HTMLDivElement>(null)
 
@@ -45,13 +81,13 @@ export function Demo() {
       if (!node) return
       const rect = node.parentElement?.getBoundingClientRect()
       if (!rect) return
-      const offset = rect.top * -0.15
+      const offset = rect.top * -parallaxFactor
       node.style.transform = `translate3d(0, ${offset}px, 0)`
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [reduced])
+  }, [reduced, parallaxFactor])
 
   return (
     <div className="overflow-hidden bg-[#10131a] text-[#e8e6e1]">
@@ -62,23 +98,19 @@ export function Demo() {
           aria-hidden
         />
         <div className="relative mx-auto max-w-3xl">
-          <p className="text-sm uppercase tracking-[0.2em] text-[#8b93a7]">Estúdio Norte</p>
-          <h1 className="mt-4 font-display text-5xl">Narrativa no scroll</h1>
-          <p className="mt-4 max-w-lg text-[#a7aebc]">
-            Role para ver camadas e revelações. Com reduced motion, tudo aparece estático.
-          </p>
+          <p className="text-sm uppercase tracking-[0.2em] text-[#8b93a7]">{brand}</p>
+          <h1 className="mt-4 font-display text-5xl">{headline}</h1>
+          <p className="mt-4 max-w-lg text-[#a7aebc]">{description}</p>
         </div>
       </section>
 
       <section className="space-y-16 px-6 py-24">
-        {['Briefing', 'Direção de arte', 'Entrega'].map((step, index) => (
-          <Reveal key={step} reduced={reduced}>
+        {steps.map((step, index) => (
+          <Reveal key={step} reduced={reduced} threshold={revealThreshold}>
             <div className="mx-auto max-w-3xl border-l border-[#3a4254] pl-6">
               <p className="text-xs text-[#8b93a7]">0{index + 1}</p>
               <h2 className="mt-2 font-display text-3xl">{step}</h2>
-              <p className="mt-3 max-w-xl text-[#a7aebc]">
-                Cada bloco entra com fade e leve deslocamento conforme entra na viewport.
-              </p>
+              <p className="mt-3 max-w-xl text-[#a7aebc]">{stepBody}</p>
             </div>
           </Reveal>
         ))}

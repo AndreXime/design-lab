@@ -1,13 +1,35 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
-const items = [
-  { title: 'Brief', body: 'Primeiro o contexto.' },
-  { title: 'Mood', body: 'Depois a direção visual.' },
-  { title: 'Craft', body: 'Por fim a execução.' },
-]
+export interface RevealItem {
+  title: string
+  body: string
+}
 
-export function Demo() {
+export interface DemoProps {
+  brand: string
+  headline: string
+  items: RevealItem[]
+  staggerDelayMs: number
+}
+
+export const defaultArgs: DemoProps = {
+  brand: 'Oficina Forma',
+  headline: 'Entrada em sequência',
+  items: [
+    { title: 'Brief', body: 'Primeiro o contexto.' },
+    { title: 'Mood', body: 'Depois a direção visual.' },
+    { title: 'Craft', body: 'Por fim a execução.' },
+  ],
+  staggerDelayMs: 140,
+}
+
+export function Demo({
+  brand = defaultArgs.brand,
+  headline = defaultArgs.headline,
+  items = defaultArgs.items,
+  staggerDelayMs = defaultArgs.staggerDelayMs,
+}: DemoProps) {
   const reduced = usePrefersReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(reduced)
@@ -32,8 +54,8 @@ export function Demo() {
   return (
     <div className="bg-[#f1eee8] px-6 py-20 text-[#1b1814]" ref={ref}>
       <div className="mx-auto max-w-4xl">
-        <p className="text-sm text-[#6b655c]">Oficina Forma</p>
-        <h2 className="mt-2 font-display text-3xl">Entrada em sequência</h2>
+        <p className="text-sm text-[#6b655c]">{brand}</p>
+        <h2 className="mt-2 font-display text-3xl">{headline}</h2>
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {items.map((item, index) => (
             <article
@@ -41,7 +63,7 @@ export function Demo() {
               className={`rounded-2xl border border-[#ddd6c8] bg-white p-6 transition duration-700 ${
                 active ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
               }`}
-              style={{ transitionDelay: reduced ? '0ms' : `${index * 140}ms` }}
+              style={{ transitionDelay: reduced ? '0ms' : `${index * staggerDelayMs}ms` }}
             >
               <h3 className="text-lg font-semibold">{item.title}</h3>
               <p className="mt-2 text-sm text-[#6b655c]">{item.body}</p>

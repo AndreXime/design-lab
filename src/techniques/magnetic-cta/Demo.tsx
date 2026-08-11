@@ -1,7 +1,29 @@
 import { type MouseEvent, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
-export function Demo() {
+export interface DemoProps {
+  brand: string
+  headline: string
+  body: string
+  ctaLabel: string
+  magneticStrength: number
+}
+
+export const defaultArgs: DemoProps = {
+  brand: 'Pulse · desktop',
+  headline: 'CTA que responde ao cursor',
+  body: 'Aproxime o mouse no desktop. Em touch ou reduced motion, o botão fica estático.',
+  ctaLabel: 'Começar agora',
+  magneticStrength: 0.28,
+}
+
+export function Demo({
+  brand = defaultArgs.brand,
+  headline = defaultArgs.headline,
+  body = defaultArgs.body,
+  ctaLabel = defaultArgs.ctaLabel,
+  magneticStrength = defaultArgs.magneticStrength,
+}: DemoProps) {
   const reduced = usePrefersReducedMotion()
   const ref = useRef<HTMLButtonElement>(null)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
@@ -13,7 +35,7 @@ export function Demo() {
     const rect = node.getBoundingClientRect()
     const x = event.clientX - (rect.left + rect.width / 2)
     const y = event.clientY - (rect.top + rect.height / 2)
-    setOffset({ x: x * 0.28, y: y * 0.28 })
+    setOffset({ x: x * magneticStrength, y: y * magneticStrength })
   }
 
   function onLeave() {
@@ -23,11 +45,9 @@ export function Demo() {
   return (
     <div className="bg-[#0e1116] px-6 py-24 text-[#e8e6e1]">
       <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <p className="text-sm text-[#8b93a7]">Pulse · desktop</p>
-        <h2 className="mt-3 font-display text-4xl">CTA que responde ao cursor</h2>
-        <p className="mt-4 max-w-md text-[#8b93a7]">
-          Aproxime o mouse no desktop. Em touch ou reduced motion, o botão fica estático.
-        </p>
+        <p className="text-sm text-[#8b93a7]">{brand}</p>
+        <h2 className="mt-3 font-display text-4xl">{headline}</h2>
+        <p className="mt-4 max-w-md text-[#8b93a7]">{body}</p>
         <button
           ref={ref}
           type="button"
@@ -39,7 +59,7 @@ export function Demo() {
             transition: reduced ? undefined : 'transform 120ms ease-out',
           }}
         >
-          Começar agora
+          {ctaLabel}
         </button>
       </div>
     </div>

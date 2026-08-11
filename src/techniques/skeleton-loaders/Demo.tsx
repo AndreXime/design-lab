@@ -1,10 +1,32 @@
 import { useEffect, useState } from 'react'
 
-const posts = [
-  { title: 'Como medir retenção sem vaidade', author: 'Ana Ruiz', time: '4 min' },
-  { title: 'Checklist de handoff design → eng', author: 'Leo Prado', time: '6 min' },
-  { title: 'Por que whitespace vende', author: 'Mia Costa', time: '3 min' },
-]
+export interface DemoPost {
+  title: string
+  author: string
+  time: string
+}
+
+export interface DemoProps {
+  brand: string
+  headline: string
+  reloadLabel: string
+  posts: DemoPost[]
+  loadingDurationMs: number
+  skeletonCount: number
+}
+
+export const defaultArgs: DemoProps = {
+  brand: 'Feed · Leaf',
+  headline: 'Conteúdo em carregamento',
+  reloadLabel: 'Simular reload',
+  posts: [
+    { title: 'Como medir retenção sem vaidade', author: 'Ana Ruiz', time: '4 min' },
+    { title: 'Checklist de handoff design → eng', author: 'Leo Prado', time: '6 min' },
+    { title: 'Por que whitespace vende', author: 'Mia Costa', time: '3 min' },
+  ],
+  loadingDurationMs: 1200,
+  skeletonCount: 3,
+}
 
 function SkeletonCard() {
   return (
@@ -16,37 +38,45 @@ function SkeletonCard() {
   )
 }
 
-export function Demo() {
+export function Demo({
+  brand = defaultArgs.brand,
+  headline = defaultArgs.headline,
+  reloadLabel = defaultArgs.reloadLabel,
+  posts = defaultArgs.posts,
+  loadingDurationMs = defaultArgs.loadingDurationMs,
+  skeletonCount = defaultArgs.skeletonCount,
+}: DemoProps) {
   const [reloadToken, setReloadToken] = useState(0)
   const [loading, setLoading] = useState(true)
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: reloadToken dispara um novo ciclo de loading
   useEffect(() => {
     setLoading(true)
-    const id = window.setTimeout(() => setLoading(false), 1200)
+    const id = window.setTimeout(() => setLoading(false), loadingDurationMs)
     return () => window.clearTimeout(id)
-  }, [reloadToken])
+  }, [reloadToken, loadingDurationMs])
 
   return (
     <div className="bg-[#f6f3ec] px-6 py-16 text-[#1c1914]">
       <div className="mx-auto max-w-3xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm text-[#6b655c]">Feed · Leaf</p>
-            <h2 className="mt-1 font-display text-3xl">Conteúdo em carregamento</h2>
+            <p className="text-sm text-[#6b655c]">{brand}</p>
+            <h2 className="mt-1 font-display text-3xl">{headline}</h2>
           </div>
           <button
             type="button"
             onClick={() => setReloadToken((token) => token + 1)}
             className="border border-[#1c1914] px-4 py-2 text-sm"
           >
-            Simular reload
+            {reloadLabel}
           </button>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-4">
           {loading
-            ? [0, 1, 2].map((key) => <SkeletonCard key={key} />)
+            ? Array.from({ length: skeletonCount }, (_, index) => (
+                <SkeletonCard key={`skeleton-${index}`} />
+              ))
             : posts.map((post) => (
                 <article
                   key={post.title}
