@@ -5,8 +5,6 @@ export interface DemoProps {
   tagline: string
   ctaLabel: string
   ctaHref: string
-  sectionTitle: string
-  sectionBody: string
 }
 
 export const defaultArgs: DemoProps = {
@@ -17,9 +15,6 @@ export const defaultArgs: DemoProps = {
   tagline: 'Noites longas entre pedra, linho e o silêncio do Atlântico.',
   ctaLabel: 'Ver disponibilidade',
   ctaHref: '#quartos',
-  sectionTitle: 'A grade volta aqui',
-  sectionBody:
-    'O hero acima ignora a coluna central e toca as bordas da viewport. Este bloco retoma a largura limitada para contrastar o efeito full-bleed.',
 }
 
 export function Demo({
@@ -29,8 +24,6 @@ export function Demo({
   tagline = defaultArgs.tagline,
   ctaLabel = defaultArgs.ctaLabel,
   ctaHref = defaultArgs.ctaHref,
-  sectionTitle = defaultArgs.sectionTitle,
-  sectionBody = defaultArgs.sectionBody,
 }: DemoProps) {
   return (
     <div className="bg-[#f4efe6] text-[#1c1914]">
@@ -53,11 +46,6 @@ export function Demo({
             </a>
           </div>
         </div>
-      </section>
-
-      <section id="quartos" className="mx-auto max-w-3xl px-6 py-20">
-        <h2 className="font-display text-3xl">{sectionTitle}</h2>
-        <p className="mt-4 text-[#5a5348] leading-relaxed">{sectionBody}</p>
       </section>
     </div>
   )

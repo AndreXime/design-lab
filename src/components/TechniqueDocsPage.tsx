@@ -1,4 +1,4 @@
-import { Primary, Source } from '@storybook/addon-docs/blocks'
+import { Stories } from '@storybook/addon-docs/blocks'
 import type { TechniqueMeta } from '../techniques/types'
 import { TechniqueHeader } from './TechniqueHeader'
 
@@ -10,8 +10,7 @@ export function TechniqueDocsPage({ meta }: TechniqueDocsPageProps) {
   return (
     <>
       <TechniqueHeader meta={meta} />
-      <Primary />
-      <Source />
+      <Stories includePrimary />
     </>
   )
 }

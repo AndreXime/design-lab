@@ -9,15 +9,24 @@ export const techniqueShellDecorator: Decorator = (Story) => (
   </TechniqueStoryLayout>
 )
 
-export function techniqueDocsParameters(techniqueMeta: TechniqueMeta, demoSource: string) {
+export function techniqueStoryParameters(demoSource: string) {
   return {
     layout: 'fullscreen' as const,
     docs: {
-      page: () => <TechniqueDocsPage meta={techniqueMeta} />,
       source: {
         code: demoSource,
         language: 'tsx',
       },
+    },
+  }
+}
+
+export function techniqueDocsParameters(techniqueMeta: TechniqueMeta, demoSource: string) {
+  return {
+    ...techniqueStoryParameters(demoSource),
+    docs: {
+      ...techniqueStoryParameters(demoSource).docs,
+      page: () => <TechniqueDocsPage meta={techniqueMeta} />,
     },
   }
 }
