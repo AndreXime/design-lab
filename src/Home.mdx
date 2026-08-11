@@ -14,16 +14,16 @@ import { techniques } from './data/techniques'
 
   <ul className="mt-14 space-y-0">
     {techniques.map((technique, index) => (
-      <li key={technique.meta.slug} className="border-t border-line py-6">
+      <li key={technique.slug} className="border-t border-line py-6">
         <p className="text-xs text-muted">{String(index + 1).padStart(2, '0')}</p>
         <button
           type="button"
-          onClick={linkTo(`Techniques/${technique.meta.title}`, 'Default')}
+          onClick={linkTo(`Techniques/${technique.title}`, 'Default')}
           className="mt-2 block text-left font-display text-2xl text-ink hover:text-accent"
         >
-          {technique.meta.title}
+          {technique.title}
         </button>
-        <p className="mt-3 text-sm text-muted leading-relaxed">{technique.meta.why}</p>
+        <p className="mt-3 text-sm text-muted leading-relaxed">{technique.why}</p>
       </li>
     ))}
   </ul>

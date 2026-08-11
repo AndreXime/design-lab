@@ -3,7 +3,7 @@ import {
   techniqueDocsParameters,
   techniqueShellDecorator,
 } from '../../../components/techniqueStory'
-import { meta as techniqueMeta } from '../meta'
+import techniqueMeta from '../meta'
 import { Demo, defaultArgs } from './Demo'
 import demoSource from './Demo.tsx?raw'
 

@@ -1,5 +1,3 @@
-import type { ComponentType } from 'react'
-
 export type TechniqueSlug =
   | 'full-bleed'
   | 'hierarquia-visual'
@@ -34,9 +32,4 @@ export interface TechniqueMeta {
   title: string
   what: string
   why: string
-}
-
-export interface TechniqueModule {
-  meta: TechniqueMeta
-  Demo: ComponentType
 }
