@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { TechniqueStoryLayout } from '../../components/TechniqueStoryLayout'
+import { techniqueDocsParameters, techniqueShellDecorator } from '../../components/techniqueStory'
 import { Demo } from './Demo'
 import demoSource from './Demo.tsx?raw'
 import { meta as techniqueMeta } from './meta'
@@ -8,29 +8,8 @@ const meta = {
   title: 'Techniques/Staggered Reveal / Orchestration',
   component: Demo,
   tags: ['autodocs'],
-  decorators: [
-    (Story) => (
-      <TechniqueStoryLayout meta={techniqueMeta}>
-        <Story />
-      </TechniqueStoryLayout>
-    ),
-  ],
-  parameters: {
-    layout: 'fullscreen',
-    docs: {
-      description: {
-        component: [
-          '**O que é:** ' + techniqueMeta.what,
-          '',
-          '**Por que usar:** ' + techniqueMeta.why,
-        ].join('\n'),
-      },
-      source: {
-        code: demoSource,
-        language: 'tsx',
-      },
-    },
-  },
+  decorators: [techniqueShellDecorator],
+  parameters: techniqueDocsParameters(techniqueMeta, demoSource),
 } satisfies Meta<typeof Demo>
 
 export default meta

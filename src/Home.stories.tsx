@@ -34,6 +34,7 @@ function HomeIndex() {
 const meta = {
   title: 'Home',
   component: HomeIndex,
+  tags: ['!autodocs'],
   parameters: {
     layout: 'fullscreen',
   },
