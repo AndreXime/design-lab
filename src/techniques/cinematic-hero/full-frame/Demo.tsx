@@ -12,7 +12,7 @@ export const defaultArgs: DemoProps = {
   brand: 'Trilha Norte',
   headline: 'Caminhos em movimento',
   body: 'Vídeo muted em loop atrás. Texto e CTA ficam legíveis pelo véu escuro.',
-  videoSrc: 'https://cdn.coverr.co/videos/coverr-aerial-shot-of-a-forest-1584/1080p.mp4',
+  videoSrc: 'https://videos.pexels.com/video-files/855564/855564-hd_1920_1080_24fps.mp4',
   posterSrc:
     'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1600&q=80',
   ctaLabel: 'Ver roteiros',
