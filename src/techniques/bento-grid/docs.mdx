@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as mosaic from './mosaic/Demo.stories'
+import * as painelDashboard from './painel-dashboard/Demo.stories'
 
 export const docs = {
   slug: 'bento-grid',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Permite agrupar informações heterogêneas de forma altamente organizada, responsiva e visualmente atraente.',
 }
 
-<Meta of={DemoStories} />
+<Meta of={mosaic} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[mosaic, painelDashboard]} />

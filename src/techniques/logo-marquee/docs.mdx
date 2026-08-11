@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as marquee from './marquee/Demo.stories'
+import * as gradeEstatica from './grade-estatica/Demo.stories'
 
 export const docs = {
   slug: 'logo-marquee',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Transfere confiança por associação de marca logo após a proposta de valor, sem exigir leitura pesada.',
 }
 
-<Meta of={DemoStories} />
+<Meta of={marquee} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[marquee, gradeEstatica]} />

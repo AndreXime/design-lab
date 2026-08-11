@@ -1,11 +1,19 @@
-import { Stories } from '@storybook/addon-docs/blocks'
+import { Canvas } from '@storybook/addon-docs/blocks'
+import type { ModuleExport, ModuleExports } from 'storybook/internal/types'
 import type { TechniqueMeta } from '../techniques/types'
 
 interface TechniqueDocsPageProps {
   meta: TechniqueMeta
+  variants: ModuleExports[]
 }
 
-export function TechniqueDocsPage({ meta }: TechniqueDocsPageProps) {
+function namedStoryExports(moduleExports: ModuleExports): ModuleExport[] {
+  return Object.entries(moduleExports)
+    .filter(([key]) => key !== 'default' && !key.startsWith('__'))
+    .map(([, value]) => value)
+}
+
+export function TechniqueDocsPage({ meta, variants }: TechniqueDocsPageProps) {
   return (
     <>
       <header className="flex flex-col gap-3">
@@ -25,7 +33,15 @@ export function TechniqueDocsPage({ meta }: TechniqueDocsPageProps) {
           </div>
         </div>
       </header>
-      <Stories includePrimary />
+      {variants.flatMap((variant, variantIndex) =>
+        namedStoryExports(variant).map((story, storyIndex) => (
+          <Canvas
+            key={`${variantIndex}-${storyIndex}`}
+            of={story}
+            meta={variant}
+          />
+        )),
+      )}
     </>
   )
 }

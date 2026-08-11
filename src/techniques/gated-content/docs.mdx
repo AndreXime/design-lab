@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as previewApp from './preview-app/Demo.stories'
+import * as documentoBloqueado from './documento-bloqueado/Demo.stories'
 
 export const docs = {
   slug: 'gated-content',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Gera valor imediato e usa o viés de compromisso para converter o usuário após ele interagir com a preview.',
 }
 
-<Meta of={DemoStories} />
+<Meta of={previewApp} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[previewApp, documentoBloqueado]} />

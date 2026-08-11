@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as centro from './centro/Demo.stories'
+import * as ctaNoProduto from './cta-no-produto/Demo.stories'
 
 export const docs = {
   slug: 'magnetic-cta',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Aumenta playfulness e affordance do CTA principal; deve degradar graciosamente em touch e reduced motion.',
 }
 
-<Meta of={DemoStories} />
+<Meta of={centro} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[centro, ctaNoProduto]} />

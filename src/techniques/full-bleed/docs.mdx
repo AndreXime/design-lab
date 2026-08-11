@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as HeroStories from './hero/Demo.stories'
+import * as hero from './hero/Demo.stories'
+import * as editorialBand from './editorial-band/Demo.stories'
 
 export const docs = {
   slug: 'full-bleed',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Cria impacto visual instantâneo na Hero section, passa sensação de modernidade e imersão, e serve para fazer transições visuais marcantes entre seções.',
 }
 
-<Meta of={HeroStories} />
+<Meta of={hero} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[hero, editorialBand]} />

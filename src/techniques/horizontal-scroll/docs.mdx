@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as galeria from './galeria/Demo.stories'
+import * as carrosselEditorial from './carrossel-editorial/Demo.stories'
 
 export const docs = {
   slug: 'horizontal-scroll',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Empacota muitos itens sem alongar demais a página e cria pausa tátil no fluxo de scroll.',
 }
 
-<Meta of={DemoStories} />
+<Meta of={galeria} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[galeria, carrosselEditorial]} />

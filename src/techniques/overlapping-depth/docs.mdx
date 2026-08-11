@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as fotoCard from './foto-card/Demo.stories'
+import * as pilhaDeCamadas from './pilha-de-camadas/Demo.stories'
 
 export const docs = {
   slug: 'overlapping-depth',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Quebra a monotonia de seções empilhadas e conecta visualmente mídia e copy.',
 }
 
-<Meta of={DemoStories} />
+<Meta of={fotoCard} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[fotoCard, pilhaDeCamadas]} />

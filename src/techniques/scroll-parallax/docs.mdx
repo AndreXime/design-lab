@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as steps from './steps/Demo.stories'
+import * as cenasPinadas from './cenas-pinadas/Demo.stories'
 
 export const docs = {
   slug: 'scroll-parallax',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Mantém o engajamento durante o scroll e guia a narrativa do produto passo a passo de forma interativa.',
 }
 
-<Meta of={DemoStories} />
+<Meta of={steps} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[steps, cenasPinadas]} />

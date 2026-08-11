@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as asymmetricTiles from './asymmetric-tiles/Demo.stories'
+import * as magazineSpread from './magazine-spread/Demo.stories'
 
 export const docs = {
   slug: 'broken-grid',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Transmite editorialidade e energia criativa, útil para estúdios, portfólios e marcas lifestyle.',
 }
 
-<Meta of={DemoStories} />
+<Meta of={asymmetricTiles} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[asymmetricTiles, magazineSpread]} />

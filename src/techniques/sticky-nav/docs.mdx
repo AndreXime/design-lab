@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as barraTopo from './barra-topo/Demo.stories'
+import * as dockFlutuante from './dock-flutuante/Demo.stories'
 
 export const docs = {
   slug: 'sticky-nav',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Mantém o ponto de conversão a um clique de distância em qualquer estágio de navegação, aumentando a taxa de conversão em telas longas (especialmente no mobile).',
 }
 
-<Meta of={DemoStories} />
+<Meta of={barraTopo} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[barraTopo, dockFlutuante]} />

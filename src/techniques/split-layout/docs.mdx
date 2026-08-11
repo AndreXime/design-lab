@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as meioAMeio from './meio-a-meio/Demo.stories'
+import * as splitInvertido from './split-invertido/Demo.stories'
 
 export const docs = {
   slug: 'split-layout',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Separa mensagem e prova visual em um único viewport, comum em heroes de produto e landing pages B2B.',
 }
 
-<Meta of={DemoStories} />
+<Meta of={meioAMeio} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[meioAMeio, splitInvertido]} />

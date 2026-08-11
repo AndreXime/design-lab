@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as strip from './strip/Demo.stories'
+import * as garantiaLateral from './garantia-lateral/Demo.stories'
 
 export const docs = {
   slug: 'risk-reversal',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Reduz fricção emocional na conversão ao sinalizar que o risco está do lado do produto.',
 }
 
-<Meta of={DemoStories} />
+<Meta of={strip} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[strip, garantiaLateral]} />

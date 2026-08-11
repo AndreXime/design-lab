@@ -1,6 +1,7 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
-import * as DemoStories from './Demo.stories'
+import * as cardsGrid from './cards-grid/Demo.stories'
+import * as timelineCascata from './timeline-cascata/Demo.stories'
 
 export const docs = {
   slug: 'staggered-reveal',
@@ -9,6 +10,6 @@ export const docs = {
   why: 'Direciona a ordem de atenção e deixa a interface parecer polida sem depender de parallax.',
 }
 
-<Meta of={DemoStories} />
+<Meta of={cardsGrid} />
 
-<TechniqueDocsPage meta={docs} />
+<TechniqueDocsPage meta={docs} variants={[cardsGrid, timelineCascata]} />
