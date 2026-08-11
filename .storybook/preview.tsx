@@ -22,6 +22,9 @@ const preview: Preview = {
         order: ['Home', 'Techniques'],
       },
     },
+    actions: { disable: true },
+    interactions: { disable: true },
+    a11y: { disable: true },
   },
 }
 
