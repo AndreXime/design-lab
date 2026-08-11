@@ -5,6 +5,7 @@ const preview: Preview = {
   tags: ['autodocs'],
   parameters: {
     controls: {
+      disableSaveFromUI: true,
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/i,
