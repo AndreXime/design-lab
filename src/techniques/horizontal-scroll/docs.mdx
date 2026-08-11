@@ -1,10 +1,14 @@
-import type { TechniqueMeta } from '../types'
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
+import * as DemoStories from './Demo.stories'
 
-const meta: TechniqueMeta = {
+export const docs = {
   slug: 'horizontal-scroll',
   title: 'Horizontal Scroll Section',
   what: 'Trecho da página em que o conteúdo avança no eixo X (galeria, timeline ou features) enquanto o restante permanece vertical.',
   why: 'Empacota muitos itens sem alongar demais a página e cria pausa tátil no fluxo de scroll.',
 }
 
-export default meta
+<Meta of={DemoStories} />
+
+<TechniqueDocsPage meta={docs} />

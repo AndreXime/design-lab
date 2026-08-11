@@ -1,10 +1,14 @@
-import type { TechniqueMeta } from '../types'
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
+import * as DemoStories from './Demo.stories'
 
-const meta: TechniqueMeta = {
+export const docs = {
   slug: 'risk-reversal',
   title: 'Risk Reversal | Trust Strip',
   what: 'Faixa de garantia, selos de segurança, conformidade (LGPD) e políticas de reembolso próximas ao CTA.',
   why: 'Reduz fricção emocional na conversão ao sinalizar que o risco está do lado do produto.',
 }
 
-export default meta
+<Meta of={DemoStories} />
+
+<TechniqueDocsPage meta={docs} />

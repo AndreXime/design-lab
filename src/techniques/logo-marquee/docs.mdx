@@ -1,10 +1,14 @@
-import type { TechniqueMeta } from '../types'
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
+import * as DemoStories from './Demo.stories'
 
-const meta: TechniqueMeta = {
+export const docs = {
   slug: 'logo-marquee',
   title: 'Logo Cloud | Marquee de Prova Social',
   what: 'Faixa com logos de clientes ou parceiros, estática ou em scroll horizontal contínuo (marquee).',
   why: 'Transfere confiança por associação de marca logo após a proposta de valor, sem exigir leitura pesada.',
 }
 
-export default meta
+<Meta of={DemoStories} />
+
+<TechniqueDocsPage meta={docs} />

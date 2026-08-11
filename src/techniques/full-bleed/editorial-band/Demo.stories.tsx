@@ -1,14 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { techniqueStoryParameters } from '../../../components/techniqueStory'
+import { techniqueDocsParameters } from '../../../components/techniqueStory'
 import { Demo, defaultArgs } from './Demo'
 import demoSource from './Demo.tsx?raw'
 
 const meta = {
   title: 'Techniques/Bleeding | Full-Bleed Sections',
   component: Demo,
-  tags: ['autodocs'],
   args: defaultArgs,
-  parameters: techniqueStoryParameters(demoSource),
+  parameters: techniqueDocsParameters(demoSource),
 } satisfies Meta<typeof Demo>
 
 export default meta

@@ -1,10 +1,14 @@
-import type { TechniqueMeta } from '../types'
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
+import * as DemoStories from './Demo.stories'
 
-const meta: TechniqueMeta = {
+export const docs = {
   slug: 'micro-interacoes',
   title: 'Micro-interações e Feedback Visual',
   what: 'Animações sutis disparadas por ações do usuário (hover em botões, ripple effects, mudanças de estado em cards).',
   why: 'Torna a interface viva, sinaliza usabilidade (affordance) e recompensa a ação do usuário de forma prazerosa.',
 }
 
-export default meta
+<Meta of={DemoStories} />
+
+<TechniqueDocsPage meta={docs} />

@@ -1,0 +1,14 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
+import * as DemoStories from './Demo.stories'
+
+export const docs = {
+  slug: 'comparison-matrix',
+  title: 'Comparison Matrix',
+  what: 'Tabela comparativa entre o produto e a alternativa (concorrente ou método tradicional).',
+  why: 'Torna diferenciais escaneáveis e acelera a decisão racional do comprador.',
+}
+
+<Meta of={DemoStories} />
+
+<TechniqueDocsPage meta={docs} />

@@ -1,10 +1,14 @@
-import type { TechniqueMeta } from '../types'
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
+import * as DemoStories from './Demo.stories'
 
-const meta: TechniqueMeta = {
+export const docs = {
   slug: 'scroll-parallax',
   title: 'Scroll-Triggered Animations & Parallax',
   what: 'Animações e efeitos de profundidade acionados conforme o usuário rola a página (fade-ins, montagem de dashboards, movimento diferencial entre fundo e primeiro plano).',
   why: 'Mantém o engajamento durante o scroll e guia a narrativa do produto passo a passo de forma interativa.',
 }
 
-export default meta
+<Meta of={DemoStories} />
+
+<TechniqueDocsPage meta={docs} />

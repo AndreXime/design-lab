@@ -1,10 +1,14 @@
-import type { TechniqueMeta } from '../types'
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TechniqueDocsPage } from '../../components/TechniqueDocsPage'
+import * as DemoStories from './Demo.stories'
 
-const meta: TechniqueMeta = {
+export const docs = {
   slug: 'bento-grid',
   title: 'Bento Grid Layout',
   what: 'Organização de recursos/features em um grid de cartões arredondados de tamanhos variados (popularizado pela Apple e produtos SaaS).',
   why: 'Permite agrupar informações heterogêneas de forma altamente organizada, responsiva e visualmente atraente.',
 }
 
-export default meta
+<Meta of={DemoStories} />
+
+<TechniqueDocsPage meta={docs} />
