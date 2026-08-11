@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { techniqueDocsParameters, techniqueShellDecorator } from '../../components/techniqueStory'
+import { techniqueDocsParameters } from '../../components/techniqueStory'
 import { Demo, defaultArgs } from './Demo'
 import demoSource from './Demo.tsx?raw'
 import techniqueMeta from './meta'
@@ -9,7 +9,6 @@ const meta = {
   component: Demo,
   tags: ['autodocs'],
   args: defaultArgs,
-  decorators: [techniqueShellDecorator],
   parameters: techniqueDocsParameters(techniqueMeta, demoSource),
 } satisfies Meta<typeof Demo>
 

@@ -1,17 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  techniqueShellDecorator,
-  techniqueStoryParameters,
-} from '../../../components/techniqueStory'
+import { techniqueStoryParameters } from '../../../components/techniqueStory'
 import { Demo, defaultArgs } from './Demo'
 import demoSource from './Demo.tsx?raw'
 
 const meta = {
   title: 'Techniques/Bleeding | Full-Bleed Sections',
   component: Demo,
-  tags: ['!autodocs'],
+  tags: ['autodocs'],
   args: defaultArgs,
-  decorators: [techniqueShellDecorator],
   parameters: techniqueStoryParameters(demoSource),
 } satisfies Meta<typeof Demo>
 

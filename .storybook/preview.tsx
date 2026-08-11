@@ -19,7 +19,9 @@ const preview: Preview = {
     },
     options: {
       storySort: {
+        method: 'alphabetical',
         order: ['Home', 'Techniques'],
+        locales: 'pt-BR',
       },
     },
     actions: { disable: true },
